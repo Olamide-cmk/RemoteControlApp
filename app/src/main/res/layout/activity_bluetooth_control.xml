@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background">
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bt_select_device"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:accessibilityLiveRegion="polite"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnScanDevices"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="🔍 Rechercher des appareils à proximité"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Liste des appareils Bluetooth déjà appairés -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/deviceList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Résultats de la recherche active, séparés des appareils déjà appairés -->
+    <TextView
+        android:id="@+id/discoveredLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Appareils trouvés à proximité (non appairés) :"
+        android:textStyle="bold"
+        android:paddingTop="8dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/discoveredList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone" />
+
+    <!-- Pavé de contrôle, visible seulement une fois un appareil sélectionné -->
+    <LinearLayout
+        android:id="@+id/controlPad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:paddingTop="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
+
+            <Button android:id="@+id/btnPrev" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="⏮" android:layout_marginEnd="8dp" />
+            <Button android:id="@+id/btnPlayPause" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="▶ / ⏸" android:layout_marginEnd="8dp" />
+            <Button android:id="@+id/btnNext" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="⏭" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button android:id="@+id/btnVolDown" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Vol -" android:layout_marginEnd="8dp" />
+            <Button android:id="@+id/btnVolUp" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Vol +" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
