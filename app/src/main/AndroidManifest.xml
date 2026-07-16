@@ -16,6 +16,9 @@
          (beaucoup de téléphones n'ont pas cette puce, l'appli doit fonctionner sans) -->
     <uses-feature android:name="android.hardware.consumerir" android:required="false" />
 
+    <!-- Nécessaire pour l'égaliseur audio (effet appliqué avant l'envoi du son en Bluetooth) -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

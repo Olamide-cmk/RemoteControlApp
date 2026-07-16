@@ -11,6 +11,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.media.AudioManager
+import android.media.audiofx.Equalizer
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
@@ -37,6 +38,7 @@ class BluetoothControlActivity : AppCompatActivity() {
     private lateinit var audioManager: AudioManager
     private lateinit var preferences: AppPreferences
     private var bluetoothAdapter: BluetoothAdapter? = null
+    private var equalizer: Equalizer? = null
     private val discoveredDevices = mutableListOf<BluetoothDevice>()
     private var isDiscovering = false
 
@@ -143,6 +145,7 @@ class BluetoothControlActivity : AppCompatActivity() {
         super.onDestroy()
         stopDiscoverySafely()
         unregisterReceiver(discoveryReceiver)
+        equalizer?.release()
     }
 
     private fun hasBluetoothPermission(): Boolean {
@@ -284,6 +287,53 @@ class BluetoothControlActivity : AppCompatActivity() {
                 AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI
             )
         }
+
+        binding.btnEqualizer.setOnClickListener { toggleEqualizerPanel() }
+    }
+
+    /**
+     * Affiche (ou masque) la liste des préréglages EQ, en initialisant l'effet audio
+     * la première fois. On attache l'effet à la session audio globale (0) plutôt qu'à
+     * une session précise, pour qu'il s'applique à tout le son qui sort du téléphone —
+     * c'est la seule façon de toucher l'app de musique de l'utilisateur depuis notre app.
+     *
+     * ⚠️ Ne fonctionne pas garanti sur tous les téléphones : certains fabricants
+     * (notamment Samsung) restreignent les effets sur la session globale.
+     */
+    private fun toggleEqualizerPanel() {
+        if (binding.eqPresetList.visibility == View.VISIBLE) {
+            binding.eqPresetList.visibility = View.GONE
+            return
+        }
+
+        if (equalizer == null) {
+            try {
+                equalizer = Equalizer(0, 0).apply { enabled = true }
+            } catch (e: Exception) {
+                binding.eqStatusText.text = "Égaliseur non supporté sur ce téléphone (${e.message ?: "erreur inconnue"})."
+                return
+            }
+        }
+
+        val eq = equalizer ?: return
+        val presetCount = eq.numberOfPresets
+        if (presetCount <= 0) {
+            binding.eqStatusText.text = "Aucun préréglage disponible sur ce téléphone."
+            return
+        }
+
+        val presetNames = (0 until presetCount).map { eq.getPresetName(it.toShort()) }
+        binding.eqStatusText.text = "Choisis un style — s'applique à tout le son du téléphone."
+        binding.eqPresetList.layoutManager = LinearLayoutManager(this)
+        binding.eqPresetList.adapter = EqPresetAdapter(presetNames) { index ->
+            try {
+                eq.usePreset(index.toShort())
+                binding.eqStatusText.text = "Préréglage actif : ${presetNames[index]}"
+            } catch (e: Exception) {
+                binding.eqStatusText.text = "Impossible d'appliquer ce préréglage : ${e.message}"
+            }
+        }
+        binding.eqPresetList.visibility = View.VISIBLE
     }
 
     /**

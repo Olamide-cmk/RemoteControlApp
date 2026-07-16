@@ -51,6 +51,14 @@ le Play Store (ça viendra plus tard, voir plus bas).
 
 ## 🆕 Dernières améliorations
 
+- **Bouton égaliseur 🎚️** dans l'écran Bluetooth : applique un préréglage
+  (Rock, Pop, Jazz, Bass Boost, etc. — noms exacts selon le téléphone) à tout
+  le son sortant du téléphone. ⚠️ Ne remplace PAS une commande envoyée à
+  l'enceinte (le Bluetooth standard ne le permet pas) — l'app modifie le son
+  côté téléphone avant qu'il parte en Bluetooth. Pas garanti sur 100% des
+  téléphones (certains fabricants comme Samsung restreignent ce type d'effet
+  global).
+
 - **Favoris Bluetooth** : chaque appareil de la liste a maintenant une étoile
   ⭐ à toucher pour le marquer en favori. Les favoris remontent toujours en
   haut de la liste (avant même les appareils audio), donc plus besoin de
