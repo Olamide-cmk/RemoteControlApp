@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background">
+
+    <TextView
+        android:id="@+id/irStatusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:accessibilityLiveRegion="polite"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Sélecteur de marque, rempli dynamiquement depuis la base de codes -->
+    <Spinner
+        android:id="@+id/brandSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <LinearLayout
+        android:id="@+id/irControlPad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <Button android:id="@+id/btnPower" android:layout_width="match_parent" android:layout_height="56dp" android:text="Marche / Arrêt" android:layout_marginBottom="8dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="8dp">
+            <Button android:id="@+id/btnIrVolDown" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Vol -" android:layout_marginEnd="8dp" />
+            <Button android:id="@+id/btnIrVolUp" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Vol +" />
+        </LinearLayout>
+
+        <Button android:id="@+id/btnChannelUp" android:layout_width="match_parent" android:layout_height="56dp" android:text="Chaîne +" android:layout_marginBottom="8dp" />
+        <Button android:id="@+id/btnChannelDown" android:layout_width="match_parent" android:layout_height="56dp" android:text="Chaîne -" />
+    </LinearLayout>
+
+</LinearLayout>
